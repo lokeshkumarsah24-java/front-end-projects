@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE Engineering College - Library Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+        .top-header {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .college-header {
+            background: linear-gradient(135deg, #003366, #0055a5);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .college-logo { font-size: 45px; }
+        .college-info h1 {
+            font-size: 20px;
+            color: #FFD700;
+        }
+        .college-info p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-info {
+            color: white;
+            font-size: 14px;
+            text-align: right;
+        }
+        .user-info span {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        .logout-btn {
+            background: #cc0000;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .gold-bar {
+            height: 5px;
+            background: linear-gradient(90deg,
+                #FFD700, #FFA500, #FFD700);
+        }
+        .nav-bar {
+            background: white;
+            padding: 0 40px;
+            display: flex;
+            gap: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .nav-btn {
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: #333;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            color: #003366;
+            border-bottom: 3px solid #003366;
+        }
+        .nav-btn.active {
+            color: #003366;
+            border-bottom: 3px solid #FFD700;
+            font-weight: bold;
+        }
+        .container {
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .form-wrapper {
+            width: 100%;
+            max-width: 700px;
+        }
+        .page-title {
+            background: linear-gradient(135deg, #003366, #0055a5);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .page-title .icon { font-size: 50px; }
+        .page-title h2 {
+            color: #FFD700;
+            font-size: 22px;
+            margin-top: 10px;
+        }
+        .page-title p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+        }
+        .form-box {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            border-top: 5px solid #FFD700;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #003366;
+            box-shadow: 0 0 0 3px rgba(0,51,102,0.1);
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group { flex: 1; }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #003366, #0055a5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,51,102,0.4);
+        }
+        .success-msg {
+            background: #e0ffe0;
+            color: #007700;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid #007700;
+            text-align: center;
+        }
+        .error-msg {
+            background: #ffe0e0;
+            color: #cc0000;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid #cc0000;
+            text-align: center;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link button {
+            background: none;
+            border: 2px solid #003366;
+            color: #003366;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .back-link button:hover {
+            background: #003366;
+            color: white;
+        }
+        .footer {
+            background: #003366;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        🎓 ACE Engineering College - Library Portal
+    </div>
+
+    <div class="college-header">
+        <div class="header-left">
+            <div class="college-logo">🎓</div>
+            <div class="college-info">
+                <h1>ACE Engineering College - Library Portal</h1>
+                <p>Department of Computer Science & Engineering | B.Tech Program</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                Welcome, <span id="welcomeUser"></span>
+                <br>Library Member
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="gold-bar"></div>
+
+    <div class="nav-bar">
+        <button class="nav-btn"
+                onclick="window.location.href='dashboard.html'">
+            🏠 Dashboard
+        </button>
+        <button class="nav-btn"
+                onclick="window.location.href='viewbooks.html'">
+            📖 View Books
+        </button>
+        <button class="nav-btn active">➕ Add Book</button>
+        <button class="nav-btn"
+                onclick="window.location.href='issued.html'">
+            📤 Issue Book
+        </button>
+        <button class="nav-btn"
+                onclick="window.location.href='returnbook.html'">
+            📥 Return Book
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="page-title">
+                <div class="icon">➕</div>
+                <h2>Add New Book</h2>
+                <p>Fill in the details to add a new book to library</p>
+            </div>
+
+            <div class="form-box">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📌 Book ID</label>
+                        <input type="number"
+                               id="bookId"
+                               placeholder="Enter unique book ID" />
+                    </div>
+                    <div class="form-group">
+                        <label>📅 Due Date</label>
+                        <input type="date" id="dueDate" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📖 Book Title</label>
+                    <input type="text"
+                           id="title"
+                           placeholder="Enter full book title" />
+                </div>
+
+                <div class="form-group">
+                    <label>✍️ Author Name</label>
+                    <input type="text"
+                           id="author"
+                           placeholder="Enter author name" />
+                </div>
+
+                <button class="submit-btn"
+                        onclick="addBook()">
+                    ➕ ADD BOOK TO LIBRARY
+                </button>
+
+                <div class="success-msg" id="successMsg">
+                    ✅ Book added successfully to library!
+                </div>
+                <div class="error-msg" id="errorMsg">
+                    ❌ Please fill all required fields!
+                </div>
+            </div>
+
+            <div class="back-link">
+                <button onclick="
+                    window.location.href='viewbooks.html'">
+                    📖 View All Books
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 ACE Engineering College - Library Portal |
+        Department of CSE | B.Tech Program
+    </div>
+
+    <script>
+        const username = localStorage.getItem('username');
+        if(!username) {
+            window.location.href = 'login.html';
+        }
+        document.getElementById('welcomeUser')
+            .innerText = username;
+
+        async function addBook() {
+            const bookId = document
+                .getElementById('bookId').value;
+            const title = document
+                .getElementById('title').value;
+            const author = document
+                .getElementById('author').value;
+            const dueDate = document
+                .getElementById('dueDate').value;
+
+            if(!bookId || !title || !author) {
+                document.getElementById('errorMsg')
+                    .style.display = 'block';
+                document.getElementById('successMsg')
+                    .style.display = 'none';
+                return;
+            }
+
+            await fetch(
+                'http://localhost:8080/api/books', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    bookId: parseInt(bookId),
+                    title,
+                    author,
+                    status: 'Available',
+                    dueDate
+                })
+            });
+
+            document.getElementById('successMsg')
+                .style.display = 'block';
+            document.getElementById('errorMsg')
+                .style.display = 'none';
+
+            document.getElementById('bookId').value = '';
+            document.getElementById('title').value = '';
+            document.getElementById('author').value = '';
+            document.getElementById('dueDate').value = '';
+        }
+
+        function logout() {
+            localStorage.removeItem('username');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

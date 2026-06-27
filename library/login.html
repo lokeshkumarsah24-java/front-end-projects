@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE Engineering College - Library Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+        .top-header {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .college-header {
+            background: linear-gradient(135deg, #003366, #0055a5);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .college-logo { font-size: 60px; }
+        .college-info h1 {
+            font-size: 24px;
+            color: #FFD700;
+            letter-spacing: 1px;
+        }
+        .college-info p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 4px;
+        }
+        .gold-bar {
+            height: 5px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+        }
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 180px);
+            padding: 40px 20px;
+        }
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 900px;
+            display: flex;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .login-left {
+            background: linear-gradient(135deg, #003366, #0055a5);
+            color: white;
+            padding: 50px 40px;
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .login-left .icon { font-size: 80px; }
+        .login-left h2 {
+            font-size: 22px;
+            color: #FFD700;
+            margin: 15px 0 10px;
+        }
+        .login-left p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+        .features {
+            margin-top: 30px;
+            text-align: left;
+            width: 100%;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+        }
+        .login-right {
+            padding: 50px 40px;
+            width: 55%;
+        }
+        .login-right h3 {
+            font-size: 22px;
+            color: #003366;
+            margin-bottom: 5px;
+        }
+        .login-right p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #003366;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #003366, #0055a5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,51,102,0.4);
+        }
+        .error {
+            background: #ffe0e0;
+            color: #cc0000;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid #cc0000;
+        }
+        .footer {
+            background: #003366;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        🎓 Welcome to ACE Engineering College - Library Portal
+    </div>
+
+    <div class="college-header">
+        <div class="college-logo">🎓</div>
+        <div class="college-info">
+            <h1>ACE Engineering College - Library Portal</h1>
+            <p>Department of Computer Science & Engineering | B.Tech Program</p>
+        </div>
+    </div>
+
+    <div class="gold-bar"></div>
+
+    <div class="main">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="college-logo">🎓</div>
+                <h2>Library Portal</h2>
+                <p>Access the ACE Engineering College library system with your credentials</p>
+                <div class="features">
+                    <div class="feature-item">✅ View & Search Books</div>
+                    <div class="feature-item">✅ Issue & Return Books</div>
+                    <div class="feature-item">✅ Track Due Dates</div>
+                    <div class="feature-item">✅ Student Records</div>
+                </div>
+            </div>
+
+            <div class="login-right">
+                <h3>Welcome Back! 👋</h3>
+                <p>Please sign in to access the library portal</p>
+
+                <div class="form-group">
+                    <label>👤 Username</label>
+                    <input type="text"
+                           id="username"
+                           placeholder="Enter your username" />
+                </div>
+
+                <div class="form-group">
+                    <label>🔒 Password</label>
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password" />
+                </div>
+
+                <button class="login-btn" onclick="login()">
+                    🔐 SIGN IN
+                </button>
+
+                <div class="error" id="error">
+                    ❌ Invalid username or password!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 ACE Engineering College - Library Portal | 
+        Department of CSE | B.Tech Program
+    </div>
+
+    <script>
+        async function login() {
+            const username = document
+                .getElementById('username').value;
+            const password = document
+                .getElementById('password').value;
+
+            if(!username || !password) {
+                document.getElementById('error')
+                    .style.display = 'block';
+                document.getElementById('error')
+                    .innerText = '⚠️ Please fill all fields!';
+                return;
+            }
+
+            const response = await fetch(
+                'http://localhost:8080/api/users/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+
+            if(data.success) {
+                localStorage.setItem('username', data.username);
+                window.location.href = 'dashboard.html';
+            } else {
+                document.getElementById('error')
+                    .style.display = 'block';
+                document.getElementById('error')
+                    .innerText = '❌ Invalid username or password!';
+            }
+        }
+    </script>
+</body>
+</html>
